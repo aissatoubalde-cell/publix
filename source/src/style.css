@@ -833,3 +833,9 @@ input,select,textarea{font-size:16px}
 
 /* accueil : logo blanc sans fond */
 .hero-art img{background:transparent;box-shadow:none;padding:0}
+
+/* texte justifié sur toutes les pages (les phrases centrées restent centrées) */
+main p,.tmm-text p,.foot-brand p,.fwa-txt{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto}
+.partners-sub,.gallery-sub,.sd-sub,.ct-intro p,.p-cta p,.sd-motto,.page-head p,.svc-link p,.mvv-card h3,.ct-legal{text-align:center;-webkit-hyphens:manual;hyphens:manual}
+.page-head p{text-align:left}
+.svc-link p{text-align:center}
