@@ -839,3 +839,8 @@ main p,.tmm-text p,.foot-brand p,.fwa-txt{text-align:justify;text-justify:inter-
 .partners-sub,.gallery-sub,.sd-sub,.ct-intro p,.p-cta p,.sd-motto,.page-head p,.svc-link p,.mvv-card h3,.ct-legal{text-align:center;-webkit-hyphens:manual;hyphens:manual}
 .page-head p{text-align:left}
 .svc-link p{text-align:center}
+
+/* accueil : un seul style pour tout le texte de bienvenue, sans gras ni mots coupés */
+.hero .hero-lead,.hero .hero-more{font-family:var(--f-body);font-size:1.05rem;font-weight:400;line-height:1.75;color:#DDE2EA;max-width:62ch}
+.hero .hero-more b,.hero .hero-lead b{font-weight:400;color:inherit}
+main p,.tmm-text p,.foot-brand p,.fwa-txt{-webkit-hyphens:manual;hyphens:manual}
