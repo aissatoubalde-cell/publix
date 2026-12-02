@@ -872,3 +872,12 @@ main p,.tmm-text p,.foot-brand p,.fwa-txt{-webkit-hyphens:manual;hyphens:manual}
 .hz-facts{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .hz-facts li{padding:7px 14px;border-radius:999px;border:1px solid rgba(210,26,71,.5);font-size:.84rem;font-weight:600;color:#fff;background:rgba(173,6,50,.12)}
 .hz-grid{grid-auto-flow:dense}
+
+/* réalisations : carte « dossier » qui ouvre les photos */
+.page-realisations .cards{grid-template-columns:repeat(2,1fr)}
+@media (max-width:680px){.page-realisations .cards{grid-template-columns:1fr}}
+.card .thumb{display:block;padding:0;border:0;background:var(--ink-3);cursor:pointer;width:100%}
+.card-dossier .thumb img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card-dossier:hover .thumb img{transform:scale(1.06)}
+.dossier-badge{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-size:.76rem;font-weight:700;backdrop-filter:blur(4px)}
+.dossier-badge svg{width:15px;height:15px;color:var(--orange)}

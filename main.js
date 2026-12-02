@@ -179,6 +179,8 @@
   function lbOpen(k){last=document.activeElement;items.forEach(function(el){el.style.transform=""});show(k);lb.hidden=false;document.body.style.overflow="hidden";$("lbClose").focus()}
   function lbClose(){lb.hidden=true;document.body.style.overflow="";if(last)last.focus()}
   items.forEach(function(el,i){el.addEventListener("click",function(){lbOpen(i)})});
+  /* dossiers de réalisations : la carte ouvre ses photos dans la visionneuse */
+  [].forEach.call(document.querySelectorAll("[data-dossier]"),function(b){b.addEventListener("click",function(){var box=document.getElementById(b.getAttribute("data-dossier"));var first=box&&box.querySelector(".g-item");var k=items.indexOf(first);if(k>=0)lbOpen(k)})});
   $("lbClose").addEventListener("click",lbClose);
   $("lbPrev").addEventListener("click",function(){show(cur-1)});
   $("lbNext").addEventListener("click",function(){show(cur+1)});
