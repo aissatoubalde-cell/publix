@@ -889,3 +889,9 @@ main p,.tmm-text p,.foot-brand p,.fwa-txt{-webkit-hyphens:manual;hyphens:manual}
 .vm-box{position:relative;width:min(1000px,100%)}
 .vm-box video{display:block;width:100%;max-height:calc(100dvh - 120px);border-radius:14px;background:#000}
 .vm-close{position:absolute;top:-56px;right:0}
+
+/* galerie : la vidéo en premier plan */
+.gal-video{margin-bottom:22px;border-radius:20px;overflow:hidden;border:1.5px solid rgba(210,26,71,.55);background:#000;box-shadow:0 30px 60px -34px rgba(173,6,50,.9)}
+.gal-video video{display:block;width:100%;aspect-ratio:16/9;max-height:78vh;background:#000;object-fit:contain}
+.gal-video-cap{display:flex;align-items:center;gap:12px;padding:14px 18px;margin:0;font-family:var(--f-display);font-size:1.05rem;color:var(--paper);background:var(--ink-2);text-align:left!important}
+.gal-video-cap span{font-family:var(--f-body);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#fff;background:var(--red);padding:5px 10px;border-radius:999px}

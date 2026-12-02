@@ -32,7 +32,7 @@ PAGES = {
     "services":     ("services.html",     "Nos services · Publix 360°", "Nos services", "Sept métiers réunis dans une seule équipe, de la stratégie jusqu'au terrain.", "services.html"),
     "realisations": ("realisations.html", "Nos réalisations · Publix 360°", "Nos réalisations", "Des campagnes menées sur le terrain, en images et en vidéo.", "realisations.html"),
     # "actualites" : page mise de côté pour l'instant (source gardée dans src/pages/actualites.html)
-    "galerie":      ("galerie.html",      "Galerie · Publix 360°", "Galerie", "Nos campagnes en images. Cliquez sur une photo pour l'agrandir.", "galerie.html"),
+    "galerie":      ("galerie.html",      "Galerie · Publix 360°", "Galerie", "Nos campagnes en vidéo et en images. Cliquez sur une photo pour l'agrandir.", "galerie.html"),
     "contact":      ("contact.html",      "Contact · Publix 360°", "Contact", "Parlons de votre prochaine campagne.", "contact.html"),
 }
 
