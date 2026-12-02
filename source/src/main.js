@@ -4,11 +4,14 @@
   [].forEach.call(document.querySelectorAll(".drawer a"),function(a){a.addEventListener("click",function(){var b=document.querySelector(".burger");if(b)b.open=false})});
 
   /* vidéo (page Réalisations) */
-  var vid=$("vid");
-  if(vid){
-    var play=function(){vid.scrollIntoView({behavior:"smooth",block:"center"});var p=vid.play();if(p&&p.catch)p.catch(function(){})};
-    if($("openVid"))$("openVid").addEventListener("click",play);
-    var pc=document.querySelector(".card .play");if(pc)pc.parentNode.addEventListener("click",play);
+  var vid=$("vid"),vm=$("vm");
+  if(vid&&vm){
+    var vOpen=function(){vm.hidden=false;document.body.style.overflow="hidden";var p=vid.play();if(p&&p.catch)p.catch(function(){});$("vmClose").focus()};
+    var vClose=function(){vid.pause();vm.hidden=true;document.body.style.overflow=""};
+    if($("openVid"))$("openVid").addEventListener("click",vOpen);
+    $("vmClose").addEventListener("click",vClose);
+    vm.addEventListener("click",function(e){if(e.target===vm)vClose()});
+    document.addEventListener("keydown",function(e){if(!vm.hidden&&e.key==="Escape")vClose()});
   }
 
   /* formulaire de contact */
@@ -169,18 +172,19 @@
     });
   }
   var lbImg=$("lbImg"),lbCap=$("lbCap"),lbCount=$("lbCount"),lbDots=$("lbDots"),cur=0,last=null;
-  items.forEach(function(){lbDots.appendChild(document.createElement("i"))});
+  var list=items;
+  function dots(){lbDots.innerHTML="";list.forEach(function(){lbDots.appendChild(document.createElement("i"))})}
   function show(k){
-    cur=(k+items.length)%items.length;var im=items[cur].querySelector("img");
+    cur=(k+list.length)%list.length;var im=list[cur].querySelector("img");
     lbImg.src=im.src;lbImg.alt=im.alt;lbImg.style.animation="none";void lbImg.offsetWidth;lbImg.style.animation="";
-    lbCap.textContent=items[cur].querySelector("b").textContent;lbCount.textContent=(cur+1)+" / "+items.length;
+    lbCap.textContent=list[cur].querySelector("b").textContent;lbCount.textContent=(cur+1)+" / "+list.length;
     [].forEach.call(lbDots.children,function(d,i){d.classList.toggle("on",i===cur)});
   }
-  function lbOpen(k){last=document.activeElement;items.forEach(function(el){el.style.transform=""});show(k);lb.hidden=false;document.body.style.overflow="hidden";$("lbClose").focus()}
+  function lbOpen(k,group){last=document.activeElement;items.forEach(function(el){el.style.transform=""});list=group||[].slice.call((items[k].closest(".dossier-photos,.gallery")||document).querySelectorAll(".g-item"));if(!group)k=list.indexOf(items[k]);dots();show(k);lb.hidden=false;document.body.style.overflow="hidden";$("lbClose").focus()}
   function lbClose(){lb.hidden=true;document.body.style.overflow="";if(last)last.focus()}
   items.forEach(function(el,i){el.addEventListener("click",function(){lbOpen(i)})});
   /* dossiers de réalisations : la carte ouvre ses photos dans la visionneuse */
-  [].forEach.call(document.querySelectorAll("[data-dossier]"),function(b){b.addEventListener("click",function(){var box=document.getElementById(b.getAttribute("data-dossier"));var first=box&&box.querySelector(".g-item");var k=items.indexOf(first);if(k>=0)lbOpen(k)})});
+  [].forEach.call(document.querySelectorAll("[data-dossier]"),function(b){b.addEventListener("click",function(){var box=document.getElementById(b.getAttribute("data-dossier"));var g=box?[].slice.call(box.querySelectorAll(".g-item")):[];if(g.length)lbOpen(0,g)})});
   $("lbClose").addEventListener("click",lbClose);
   $("lbPrev").addEventListener("click",function(){show(cur-1)});
   $("lbNext").addEventListener("click",function(){show(cur+1)});

@@ -881,3 +881,11 @@ main p,.tmm-text p,.foot-brand p,.fwa-txt{-webkit-hyphens:manual;hyphens:manual}
 .card-dossier:hover .thumb img{transform:scale(1.06)}
 .dossier-badge{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-size:.76rem;font-weight:700;backdrop-filter:blur(4px)}
 .dossier-badge svg{width:15px;height:15px;color:var(--orange)}
+
+/* réalisations : actions du dossier et lecteur vidéo */
+.dossier-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 18px}
+.more-vid svg{width:13px;height:13px}
+.vm{position:fixed;inset:0;z-index:70;background:#030407;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.vm-box{position:relative;width:min(1000px,100%)}
+.vm-box video{display:block;width:100%;max-height:calc(100dvh - 120px);border-radius:14px;background:#000}
+.vm-close{position:absolute;top:-56px;right:0}
