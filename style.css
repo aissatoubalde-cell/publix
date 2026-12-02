@@ -844,3 +844,7 @@ main p,.tmm-text p,.foot-brand p,.fwa-txt{text-align:justify;text-justify:inter-
 .hero .hero-lead,.hero .hero-more{font-family:var(--f-body);font-size:1.05rem;font-weight:400;line-height:1.75;color:#DDE2EA;max-width:62ch}
 .hero .hero-more b,.hero .hero-lead b{font-weight:400;color:inherit}
 main p,.tmm-text p,.foot-brand p,.fwa-txt{-webkit-hyphens:manual;hyphens:manual}
+
+/* partenaires : logos larges un peu plus grands */
+.p-logo{width:210px}
+@media (max-width:560px){.track.static{gap:18px}.p-logo{width:150px;height:80px}}
