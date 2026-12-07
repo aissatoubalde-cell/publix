@@ -26,11 +26,16 @@
     e.preventDefault();var m=$("fmsg"),n=$("nom"),btn=f.querySelector('button[type="submit"]');m.hidden=false;m.classList.remove("ok");
     if(f.botcheck&&f.botcheck.checked)return;
     if(!n.value.trim()){m.textContent="Indiquez votre nom pour que nous puissions vous répondre.";n.focus();return}
-    var g=function(id){return $(id).value.trim()},ent=isEnt();
+    var g=function(id){return $(id).value.trim()},ent=isEnt(),em=$("email"),mail=em?em.value.trim():"";
+    if(mail&&!/^\S+@\S+\.\S+$/.test(mail)){m.textContent="Cette adresse e-mail ne semble pas valide, par exemple nom@domaine.com.";em.focus();return}
+    if(!mail&&!g("tel")){m.textContent="Laissez-nous un e-mail ou un téléphone pour que nous puissions vous répondre.";(em||$("tel")).focus();return}
+    var data={access_key:W3F_KEY,subject:"Demande de projet – "+g("besoin"),from_name:"Site Publix 360",
+      "Profil":ent?"Entreprise":"Particulier","Nom":g("nom"),"Entreprise":ent?g("societe"):""};
+    /* "email" : Web3Forms s'en sert comme adresse de réponse, Publix peut répondre directement au visiteur */
+    if(mail)data.email=mail;
+    data["Téléphone"]=g("tel");data["Besoin"]=g("besoin");data["Projet"]=g("projet");
     m.textContent="Envoi en cours…";btn.disabled=true;
-    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({
-      access_key:W3F_KEY,subject:"Demande de projet – "+g("besoin"),from_name:"Site Publix 360",
-      "Profil":ent?"Entreprise":"Particulier","Nom":g("nom"),"Entreprise":ent?g("societe"):"","Téléphone":g("tel"),"Besoin":g("besoin"),"Projet":g("projet")})})
+    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
     .then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||d.success===false)throw new Error(d.message||r.status)})})
     .then(function(){f.reset();if(sync)sync();m.classList.add("ok");m.textContent="Merci ! Votre demande est envoyée, nous revenons vers vous rapidement."})
     .catch(function(){m.textContent="L'envoi n'a pas abouti. Réessayez, ou écrivez-nous à infos@publix360.net ou au +224 610 30 00 00."})
