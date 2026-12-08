@@ -38,7 +38,7 @@
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
     .then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||d.success===false)throw new Error(d.message||r.status)})})
     .then(function(){f.reset();if(sync)sync();m.classList.add("ok");m.textContent="Merci ! Votre demande est envoyée, nous revenons vers vous rapidement."})
-    .catch(function(){m.textContent="L'envoi n'a pas abouti. Réessayez, ou écrivez-nous à infos@publix360.net ou au +224 610 30 00 00."})
+    .catch(function(){m.textContent="L'envoi n'a pas abouti. Réessayez, ou écrivez-nous à info@publix360.net ou au +224 610 03 00 00."})
     .then(function(){btn.disabled=false});
   });
 

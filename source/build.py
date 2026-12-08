@@ -27,10 +27,10 @@ ART = None if IN_REPO else ROOT / "site"
 
 # page -> (fichier, titre de l'onglet, titre affiché, sous-titre, lien du menu actif)
 PAGES = {
-    "index":        ("index.html",        "Publix 360°", None, None, "index.html"),
+    "index":        ("index.html",        "Publix360°", None, None, "index.html"),
     "a-propos":     ("a-propos.html",     "À propos · Publix 360°", "À propos", "Qui nous sommes, notre mission et notre façon de travailler.", "a-propos.html"),
-    "services":     ("services.html",     "Nos services · Publix 360°", "Nos services", "Sept métiers réunis dans une seule équipe, de la stratégie jusqu'au terrain.", "services.html"),
-    "realisations": ("realisations.html", "Nos réalisations · Publix 360°", "Nos réalisations", "Des campagnes menées sur le terrain, en images et en vidéo.", "realisations.html"),
+    "services":     ("services.html",     "Nos services · Publix360°", "Nos services", "Sept métiers réunis dans une seule équipe, de la stratégie jusqu'au terrain.", "services.html"),
+    "realisations": ("realisations.html", "Nos réalisations · Publix360°", "Nos réalisations", "Des campagnes menées sur le terrain, en images et en vidéo.", "realisations.html"),
     # "actualites" : page mise de côté pour l'instant (source gardée dans src/pages/actualites.html)
     "galerie":      ("galerie.html",      "Galerie · Publix 360°", "Galerie", "Nos campagnes en vidéo et en images. Cliquez sur une photo pour l'agrandir.", "galerie.html"),
     "contact":      ("contact.html",      "Contact · Publix 360°", "Contact", "Parlons de votre prochaine campagne.", "contact.html"),
