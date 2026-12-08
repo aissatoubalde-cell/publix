@@ -29,7 +29,7 @@
     var g=function(id){return $(id).value.trim()},ent=isEnt(),em=$("email"),mail=em?em.value.trim():"";
     if(mail&&!/^\S+@\S+\.\S+$/.test(mail)){m.textContent="Cette adresse e-mail ne semble pas valide, par exemple nom@domaine.com.";em.focus();return}
     if(!mail&&!g("tel")){m.textContent="Laissez-nous un e-mail ou un téléphone pour que nous puissions vous répondre.";(em||$("tel")).focus();return}
-    var data={access_key:W3F_KEY,subject:"Demande de projet – "+g("besoin"),from_name:"Site Publix 360",
+    var data={access_key:W3F_KEY,subject:"Demande de projet – "+g("besoin"),from_name:"Site Publix360°",
       "Profil":ent?"Entreprise":"Particulier","Nom":g("nom"),"Entreprise":ent?g("societe"):""};
     /* "email" : Web3Forms s'en sert comme adresse de réponse, Publix peut répondre directement au visiteur */
     if(mail)data.email=mail;
