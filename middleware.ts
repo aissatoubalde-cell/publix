@@ -3,7 +3,8 @@
    - Rendre le site privé : Vercel > Settings > Environment Variables > ajouter SITE_PASSWORD, puis redéployer.
    - Rendre le site public : supprimer SITE_PASSWORD, puis redéployer. Rien à changer dans le code.
    - Changer le mot de passe déconnecte tout le monde (le cookie dépend du mot de passe).
-   Une fois le bon mot de passe saisi, le navigateur s'en souvient 30 jours. */
+   Le mot de passe n'est pas mémorisé : il est redemandé à chaque fois que le navigateur est fermé,
+   et au plus tard 2 heures après l'avoir saisi. */
 import { next } from "@vercel/functions";
 import { clientIp, hit, storeReady } from "./api/_lib/store.js";
 
@@ -14,12 +15,21 @@ export const config = {
 
 const COOKIE = "p360_acces";
 const LOGIN = "/__acces";
-const DAYS = 30;
+const HOURS = 2; // durée maximale d'une visite avant de redemander le mot de passe
 
-async function token(password: string) {
+async function sign(password: string, message: string) {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode("publix360-acces-v1"));
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
   return Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/* cookie « échéance.signature » : valable jusqu'à l'échéance, et seulement avec le mot de passe actuel */
+const ticket = async (password: string, exp: number) => `${exp}.${await sign(password, `publix360-acces-v2:${exp}`)}`;
+
+async function validTicket(password: string, value: string) {
+  const exp = Number(value.split(".")[0]);
+  if (!Number.isInteger(exp) || exp < Date.now() || exp > Date.now() + HOURS * 3600_000) return false;
+  return same(value, await ticket(password, exp));
 }
 
 /* comparaison à temps constant */
@@ -168,7 +178,6 @@ export default async function middleware(request: Request) {
   if (!password) return next(); // pas de mot de passe défini : site public
 
   const url = new URL(request.url);
-  const expected = await token(password);
 
   /* envoi du formulaire de la page d'accès */
   if (url.pathname === LOGIN) {
@@ -187,7 +196,7 @@ export default async function middleware(request: Request) {
     }
 
     const given = form?.get("password");
-    if (typeof given !== "string" || !same(await token(given), expected)) {
+    if (typeof given !== "string" || !same(await sign(given, "publix360-mdp"), await sign(password, "publix360-mdp"))) {
       await new Promise((r) => setTimeout(r, 600)); // ralentit les essais au hasard
       return page(target, "Mot de passe incorrect.");
     }
@@ -195,13 +204,14 @@ export default async function middleware(request: Request) {
       status: 303,
       headers: {
         Location: target,
-        "Set-Cookie": `${COOKIE}=${expected}; Path=/; Max-Age=${DAYS * 86400}; HttpOnly; Secure; SameSite=Lax`,
+        /* cookie de session (sans Max-Age) : effacé à la fermeture du navigateur */
+        "Set-Cookie": `${COOKIE}=${await ticket(password, Date.now() + HOURS * 3600_000)}; Path=/; HttpOnly; Secure; SameSite=Lax`,
         "Cache-Control": "no-store",
       },
     });
   }
 
-  if (same(readCookie(request, COOKIE), expected)) return next();
+  if (await validTicket(password, readCookie(request, COOKIE))) return next();
 
   /* pas encore entré : les fonctions répondent 401, les pages affichent l'accès réservé */
   if (url.pathname.startsWith("/api/"))
