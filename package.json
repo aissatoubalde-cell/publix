@@ -2,5 +2,8 @@
   "name": "publix360",
   "private": true,
   "type": "module",
-  "description": "Site Publix 360 : pages HTML statiques + fonctions Vercel dans api/ (newsletter, espace admin)."
+  "description": "Site Publix 360 : pages HTML statiques + fonctions Vercel dans api/ (contact, espace admin) + middleware.ts (site privé par mot de passe).",
+  "dependencies": {
+    "@vercel/functions": "^4.0.0"
+  }
 }
